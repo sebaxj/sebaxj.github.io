@@ -4,6 +4,28 @@ import WelcomeMessage from './WelcomeMessage';
 import CommandInput from './CommandInput';
 import TerminalOutput from './TerminalOutput';
 
+const skills = [
+  // [name, level out of 5]
+  ['C/C++', 4],
+  ['Go', 4],
+  ['Java', 3],
+  ['TypeScript', 4],
+  ['Python', 3],
+  ['Embedded Linux', 4],
+  ['OpenSSL / X.509', 4],
+  ['MACsec / IPsec', 4],
+  ['strongSwan', 3],
+  ['React', 3],
+  ['GraphQL', 3],
+  ['Spring Boot', 3],
+  ['Node.js', 4],
+  ['Docker', 3],
+  ['Unix', 5],
+  ['Git', 5],
+];
+
+const bar = (level, max = 5) => `[${'#'.repeat(level)}${'-'.repeat(max - level)}]`;
+
 type TerminalProps = {
   terminalPrompt: string;
   banner: string;
@@ -40,7 +62,7 @@ const Terminal = (props: TerminalProps) => {
   const commandKeys: string[] = ['help', 'about', 'portfolio', 'cv', 'website', 'socials', 'contact'];
 
   // commands
-  const commands: { [key in typeof commandKeys[number]]: JSX.Element } = {
+  const commands: { [key in (typeof commandKeys)[number]]: JSX.Element } = {
     help: (
       <div>
         <p>Type one of the following commands into the {glow('>')} prompt:</p>
@@ -65,46 +87,22 @@ const Terminal = (props: TerminalProps) => {
     about: (
       <div>
         <p>
-          I graduated from Stanford University in 2022 with a Bachelor of Arts in {glow('Music')} with a concentration
-          in {glow('Human-Computer Interaction')}. Currently, I am still at Stanford University pursuing a Master of
-          Science in {glow('Computer Science')}.
+          I hold a Master of Science in {glow('Computer Science')} (2023) and a Bachelor of Arts in {glow('Music')} with
+          a concentration in {glow('Human-Computer Interaction')} (2022), both from Stanford University.
         </p>
         <p>
-          My specialties are {glow('backend microservice engineering')} and {glow('full-stack web development')}.
-          Additionally, I am passionate about {glow('systems')} and {glow('theory')}.
+          My specialties are {glow('embedded systems')}, {glow('network security')}, and{' '}
+          {glow('full-stack development')}, from C on the device up to Go, React, and GraphQL for the interfaces on top
+          of it.
         </p>
-        <p>
-          <div className="languages-property">{glow('Typescript:')}</div>
-          <div className="languages-value">[####-]</div>
-          <div className="languages-property">{glow('Java:')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('C/C++:')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('Python:')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('HTML:')}</div>
-          <div className="languages-value">[####-]</div>
-          <div className="languages-property">{glow('CSS:')}</div>
-          <div className="languages-value">[##---]</div>
-          <div className="languages-property">{glow('React:')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('Express:')}</div>
-          <div className="languages-value">[####-]</div>
-          <div className="languages-property">{glow('MongoDB:')}</div>
-          <div className="languages-value">[####-]</div>
-          <div className="languages-property">{glow('Nodejs:')}</div>
-          <div className="languages-value">[####-]</div>
-          <div className="languages-property">{glow('Spring Boot:')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('Docker')}</div>
-          <div className="languages-value">[###--]</div>
-          <div className="languages-property">{glow('Unix:')}</div>
-          <div className="languages-value">[#####]</div>
-          <div className="languages-property">{glow('Git:')}</div>
-          <div className="languages-value">[#####]</div>
-          <div className="languages-property">{glow('AWS:')}</div>
-          <div className="languages-value">[###--]</div>
-        </p>
+        <div className="languages">
+          {skills.map(([name, level]) => (
+            <React.Fragment key={name}>
+              <div className="languages-property">{glow(`${name}:`)}</div>
+              <div className="languages-value">{bar(level)}</div>
+            </React.Fragment>
+          ))}
+        </div>
       </div>
     ),
     portfolio: (
@@ -117,8 +115,8 @@ const Terminal = (props: TerminalProps) => {
           {glow('Wavelength')}
         </a>
         <p>
-          Designed, prototyped, and engineered a social media application built around sharing musing preferences.
-          Implemented in {glow('React Native')} and {glow('Spotify API')}. <br />
+          Developed a social media application built around sharing musing preferences. Implemented with {glow('React')}{' '}
+          and the {glow('Spotify API')}. <br />
           View code{' '}
           <a href="https://github.com/sebaxj/Wavelength" target="_blank" rel="noopener noreferrer">
             {glow('here')}
@@ -136,8 +134,8 @@ const Terminal = (props: TerminalProps) => {
           {glow('Electrocardiogram Sonification')}
         </a>
         <p>
-          Probability-based algorithm for sonification of electrocardiogram data. Implemented in {glow('Python')} and{' '}
-          {glow('C++')}.
+          Probability-based algorithm for sonification of electrocardiogram data. Implemented in {glow('C++')} and{' '}
+          {glow('Python')}.
         </p>
         <a href="https://github.com/sebaxj/Jumper" target="_blank" rel="noopener noreferrer">
           {glow('Jumper')}
@@ -237,7 +235,7 @@ const Terminal = (props: TerminalProps) => {
         </a>
       </div>
     ),
-    contact: <div>{glow('Email:')} sebaxj 'at' stanford.edu</div>,
+    contact: <div>{glow('Email:')} sebaxj 'at' alumni.stanford.edu</div>,
   };
 
   const processInput = (input: string) => {
